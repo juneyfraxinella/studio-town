@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<title>Studio Town</title>
+<meta name="claude:search" content="A calm mobile game where you grow a small architecture studio on an isometric town grid. Each building is a Claude feature, and you pick the right ones to finish client jobs and learn tips. Includes Prompt Crush, a match-3 mini-game that builds image prompts. Fine line drawings on a soft paper background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee4">
+<meta name="description" content="Grow an architecture studio and learn how to use Claude, one client job at a time.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Studio Town">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15 12 10l9 5-9 5z M3 15v-5l9-5 9 5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span>Studio Town</span>
+    </div>
+    <div class="stats">
+      <span class="stat" title="Coins"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#e2c787" stroke="#6b5a35" stroke-width="1"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#6b5a35" stroke-width=".8"/></svg><b id="coins">0</b></span>
+      <span class="stat" title="Reputation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.2L8 11.5l-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#c9d3c1" stroke="#4f5c48" stroke-width="1" stroke-linejoin="round"/></svg><b id="rep">0</b></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="view-town" class="view on" aria-label="Town">
+      <div class="stage-card" id="stageCard"></div>
+      <div class="town-wrap">
+        <div class="place-banner" id="placeBanner" hidden>
+          <span id="placeText">Tap a free plot</span>
+          <button class="btn small ghost" id="placeCancel" type="button">Cancel</button>
+        </div>
+        <svg id="town" role="img" aria-label="Your studio town"></svg>
+      </div>
+      <h2 class="sec">Clients waiting</h2>
+      <div id="queue" class="queue"></div>
+    </section>
+
+    <section id="view-crush" class="view" aria-label="Prompt Crush">
+      <div class="crush-head">
+        <div><span class="lbl">Moves</span><b id="cMoves">20</b></div>
+        <div><span class="lbl">Coins this round</span><b id="cCoins">0</b></div>
+        <div><span class="lbl">Cards</span><b id="cCards">0</b></div>
+      </div>
+      <div class="prompt-line" id="promptLine"></div>
+      <div class="board-wrap"><div id="board" class="board" aria-label="Prompt Crush board"></div></div>
+      <p class="hint">Swipe or tap two tiles to swap. Match 3 of a kind to add that part to your prompt. Fill all 6 for a render card.</p>
+      <div class="row center"><button class="btn ghost" id="crushNew" type="button">New round</button></div>
+    </section>
+
+    <section id="view-book" class="view" aria-label="Notebook">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="tips" type="button">Tips</button>
+        <button class="tab" data-tab="cards" type="button">Render cards</button>
+        <button class="tab" data-tab="features" type="button">Features</button>
+      </div>
+      <div id="bookBody"></div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <button class="nav-b on" data-view="town" type="button"><svg viewBox="0 0 24 24"><path d="M2.5 14 12 9l9.5 5L12 19z M6 12V7.5l4-2 4 2V12" /></svg>Town</button>
+    <button class="nav-b" data-act="build" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16 M6 20V10h5v10 M13 20V5h5v15 M8 13h1 M15 8h1 M15 11h1" /></svg>Build</button>
+    <button class="nav-b" data-view="crush" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Crush</button>
+    <button class="nav-b" data-view="book" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h10 M9 8h5" /></svg>Notebook</button>
+  </nav>
+
+  <div class="sheet-bg" id="sheetBg" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-in" id="sheetIn"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

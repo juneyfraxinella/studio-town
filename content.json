@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "title": "Studio Town",
+    "contentVersion": "2026-12-15",
+    "checkedOn": "2026-12-15",
+    "note": "Edit this file to add features, jobs, tips and prompt parts. See README.md."
+  },
+
+  "game": {
+    "startCoins": 80,
+    "spotOnRep": 3,
+    "worksRep": 1,
+    "practiceCoins": 10,
+    "crushMoves": 20,
+    "crushCardCoins": 10
+  },
+
+  "stages": [
+    {
+      "id": "brief",
+      "name": "Brief",
+      "intro": "Clients bring briefs, guidelines and questions. Set up a Library for each job and a Survey Office to look things up.",
+      "unlocks": ["hq", "library", "survey"],
+      "rewardCoins": 30,
+      "bonusTips": ["t04", "t06"]
+    },
+    {
+      "id": "concept",
+      "name": "Concept",
+      "intro": "Time to show ideas. The Pin-up Gallery lays out work beside the chat and the Archive remembers what you decided.",
+      "unlocks": ["gallery", "archive"],
+      "rewardCoins": 30,
+      "bonusTips": ["t03", "t14"]
+    },
+    {
+      "id": "dd",
+      "name": "Design Development",
+      "intro": "Standards and data matter now. The Workshop keeps your studio methods and the Bridge links Claude to your apps.",
+      "unlocks": ["workshop", "bridge"],
+      "rewardCoins": 40,
+      "bonusTips": ["t07", "t18"]
+    },
+    {
+      "id": "submission",
+      "name": "Submission",
+      "intro": "Real files go out the door. The Print Room makes Word, Excel, PowerPoint and PDF files.",
+      "unlocks": ["printroom"],
+      "rewardCoins": 40,
+      "bonusTips": ["t08", "t15"]
+    },
+    {
+      "id": "site",
+      "name": "Site",
+      "intro": "On site, small tools save hours. The Model Shop is where Claude Code builds scripts and apps for you.",
+      "unlocks": ["modelshop"],
+      "rewardCoins": 50,
+      "bonusTips": ["t02", "t11"]
+    }
+  ],
+
+  "features": [
+    {
+      "id": "hq",
+      "building": "Drawing Office",
+      "feature": "Chat, files and images",
+      "cost": 0,
+      "shape": "office",
+      "colour": "#c9b79c",
+      "summary": "Your everyday chat with Claude. Attach PDFs, documents and photos and ask about them.",
+      "facts": [
+        "Up to 20 files per chat. PDFs up to 1000 pages.",
+        "Claude can view and analyse images you upload.",
+        "Claude does not generate photos or illustrations like image tools do. It can draw diagrams and charts with SVG and HTML."
+      ],
+      "source": "https://support.claude.com/en/articles/8241126-uploading-files-to-claude",
+      "notConfirmed": ""
+    },
+    {
+      "id": "library",
+      "building": "Library",
+      "feature": "Projects",
+      "cost": 40,
+      "shape": "gable",
+      "colour": "#a9b49a",
+      "summary": "A Project is a workspace with its own chats, knowledge files and instructions.",
+      "facts": [
+        "Each Project has its own chat history and knowledge base.",
+        "Project instructions shape every chat inside that Project.",
+        "Free users can make up to 5 Projects. Paid plans get RAG mode for up to 10x more project knowledge.",
+        "Team and Enterprise can share Projects with view or edit rights."
+      ],
+      "source": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "notConfirmed": "A new version of Projects is in beta for some plans. These notes follow the classic version."
+    },
+    {
+      "id": "survey",
+      "building": "Survey Office",
+      "feature": "Research and web search",
+      "cost": 40,
+      "shape": "survey",
+      "colour": "#9fb1bd",
+      "summary": "Web search answers with citations. Research runs many searches that build on each other.",
+      "facts": [
+        "Web search answers include citations with source links.",
+        "Research runs multiple searches and decides what to look into next.",
+        "Research is on paid plans and needs web search turned on.",
+        "Research can also use connected Gmail, Google Calendar and Google Docs."
+      ],
+      "source": "https://support.claude.com/en/articles/11088861-using-research-on-claude",
+      "notConfirmed": "The docs do not say how long a Research run takes."
+    },
+    {
+      "id": "gallery",
+      "building": "Pin-up Gallery",
+      "feature": "Artifacts",
+      "cost": 60,
+      "shape": "vault",
+      "colour": "#d3b6a0",
+      "summary": "Artifacts are things Claude makes that you would put in front of someone, opened beside the chat.",
+      "facts": [
+        "Documents, diagrams, single-page websites, dashboards and small interactive tools.",
+        "Artifacts start private to you. You choose when to share.",
+        "Creating artifacts in chat needs the code execution and file creation setting on.",
+        "AI-powered artifacts can call Claude inside the page, using each user's own plan."
+      ],
+      "source": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+      "notConfirmed": ""
+    },
+    {
+      "id": "archive",
+      "building": "Archive",
+      "feature": "Memory",
+      "cost": 60,
+      "shape": "tower",
+      "colour": "#b7a9b9",
+      "summary": "Claude remembers useful topics across chats, and can search your past chats.",
+      "facts": [
+        "Memory saves topics as you chat. You can say 'remember this' or 'forget this'.",
+        "You can view, edit or delete memory in Settings.",
+        "Each Project has its own memory. Incognito chats are not saved.",
+        "Searching past chats is on paid plans."
+      ],
+      "source": "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "notConfirmed": ""
+    },
+    {
+      "id": "workshop",
+      "building": "Workshop",
+      "feature": "Skills",
+      "cost": 80,
+      "shape": "sawtooth",
+      "colour": "#c4b48a",
+      "summary": "A Skill is a folder of instructions, scripts and resources that Claude loads when a task needs it.",
+      "facts": [
+        "Claude loads a Skill only when it is relevant.",
+        "Built-in Skills help with Excel, Word, PowerPoint and PDF files.",
+        "Custom Skills are uploaded as a ZIP with a SKILL.md file inside.",
+        "Skills need code execution turned on."
+      ],
+      "source": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "notConfirmed": ""
+    },
+    {
+      "id": "bridge",
+      "building": "Bridge",
+      "feature": "Connectors (MCP)",
+      "cost": 80,
+      "shape": "bridge",
+      "colour": "#a7b8b0",
+      "summary": "Connectors let Claude reach your apps, read your data and take actions in them.",
+      "facts": [
+        "Ready-made connectors include Google Drive, Gmail, Google Calendar and Slack.",
+        "Connectors use MCP, an open standard created by Anthropic.",
+        "Custom remote connectors need a server reachable on the public internet over HTTPS.",
+        "Local MCP servers can be set up in Claude Desktop."
+      ],
+      "source": "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp",
+      "notConfirmed": "No official Anthropic connector for Rhino was found. Rhino links rely on community-built MCP servers. Check one before you use it."
+    },
+    {
+      "id": "printroom",
+      "building": "Print Room",
+      "feature": "File creation",
+      "cost": 100,
+      "shape": "print",
+      "colour": "#b9c2c9",
+      "summary": "Claude makes real Word, Excel, PowerPoint and PDF files you can download.",
+      "facts": [
+        "Creates .docx, .xlsx, .pptx and .pdf files, plus CSV and charts.",
+        "Files can be downloaded or saved to Google Drive.",
+        "Needs the 'Code execution and file creation' setting, also called 'Create and edit files'.",
+        "Up to 30 MB per file."
+      ],
+      "source": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "notConfirmed": ""
+    },
+    {
+      "id": "modelshop",
+      "building": "Model Shop",
+      "feature": "Claude Code",
+      "cost": 120,
+      "shape": "shop",
+      "colour": "#c7a993",
+      "summary": "Claude Code reads your files, edits them and runs commands, to build tools and scripts.",
+      "facts": [
+        "An agentic coding tool that reads your files, edits them and runs commands.",
+        "Runs in the terminal, VS Code, JetBrains, the Claude desktop app and on the web.",
+        "Needs a Claude subscription or an Anthropic Console account."
+      ],
+      "source": "https://code.claude.com/docs/en/overview",
+      "notConfirmed": "The overview page does not list which plans include Claude Code."
+    }
+  ],
+
+  "jobs": [
+    {
+      "id": "j01", "stage": "brief",
+      "client": "Encik Rahman", "role": "Developer",
+      "title": "Summarise a planning guideline",
+      "text": "Here is a 40-page planning guideline. I need the key controls on one page by this afternoon. Just this once.",
+      "best": ["hq"], "ok": [["library"]],
+      "coins": 25, "tip": "t01",
+      "why": "A one-off PDF only needs a chat with the file attached. A Project is better when you keep coming back."
+    },
+    {
+      "id": "j02", "stage": "brief",
+      "client": "Dr. Lim", "role": "Clinic owner",
+      "title": "Set up the clinic job",
+      "text": "We start a 3-storey clinic. The brief, survey PDFs and meeting minutes will pile up for the next 18 months.",
+      "best": ["library"], "ok": [],
+      "coins": 30, "tip": "t05",
+      "why": "A Project keeps all the files and chats for one job together, with its own instructions."
+    },
+    {
+      "id": "j03", "stage": "brief",
+      "client": "Puan Aisyah", "role": "School board",
+      "title": "Find school precedents",
+      "text": "Find 6 recent tropical school designs with good cross ventilation, and show me where the information came from.",
+      "best": ["survey"], "ok": [],
+      "coins": 30, "tip": "t10",
+      "why": "Research runs many web searches in a row and gives sources you can check."
+    },
+    {
+      "id": "j04", "stage": "brief",
+      "client": "Mr. Tan", "role": "Homeowner",
+      "title": "Check the rules, then keep them",
+      "text": "Check what the latest published guidance says about solar panels on terrace house roofs, and keep it with my house project.",
+      "best": ["survey", "library"], "ok": [["survey"]],
+      "coins": 35, "tip": "t09",
+      "why": "Search the web for current, cited guidance, and run it inside the Project so the findings stay with the job."
+    },
+
+    {
+      "id": "j05", "stage": "concept",
+      "client": "Ms. Kavitha", "role": "Cafe owner",
+      "title": "Turn a site photo into 3 concepts",
+      "text": "Here is a photo of my corner lot. Show me 3 concept ideas I can compare side by side on one page.",
+      "best": ["gallery"], "ok": [["hq"]],
+      "coins": 35, "tip": "t12",
+      "why": "Claude reads the photo, then lays out 3 concept diagrams as one Artifact. It draws diagrams, not photo renders."
+    },
+    {
+      "id": "j06", "stage": "concept",
+      "client": "Mr. Wong", "role": "Investor",
+      "title": "Shareable massing comparison",
+      "text": "I want a simple page that compares 2 massing options by GFA, height and site cover, to send to my partners.",
+      "best": ["gallery"], "ok": [],
+      "coins": 35, "tip": "t13",
+      "why": "An Artifact can be a small interactive page. It starts private and you choose when to share it."
+    },
+    {
+      "id": "j07", "stage": "concept",
+      "client": "You", "role": "Studio principal",
+      "title": "Stop repeating yourself",
+      "text": "In every chat I retype: metric units, Malaysian English, short answers. Make Claude know this by default.",
+      "best": ["archive"], "ok": [["library"]],
+      "coins": 30, "tip": "t16",
+      "why": "Memory carries your preferences across chats. Project instructions only cover one Project."
+    },
+    {
+      "id": "j08", "stage": "concept",
+      "client": "Ms. Kavitha", "role": "Cafe owner",
+      "title": "Pick up last month's idea",
+      "text": "Last month we talked about a courtyard option in another chat. Carry on from there and draw the 2 layouts as a diagram.",
+      "best": ["archive", "gallery"], "ok": [["gallery"]],
+      "coins": 40, "tip": "t17",
+      "why": "Memory and past chat search bring back earlier decisions. The Artifact shows the layouts beside the chat."
+    },
+
+    {
+      "id": "j09", "stage": "dd",
+      "client": "Ar. Farid", "role": "Project architect",
+      "title": "Same door schedule, every time",
+      "text": "Our door schedules must follow the studio format and naming rules. Teach Claude once so every schedule matches.",
+      "best": ["workshop"], "ok": [["library"]],
+      "coins": 40, "tip": "t19",
+      "why": "A Skill holds your format and rules, and Claude loads it whenever a task needs it, in any chat."
+    },
+    {
+      "id": "j10", "stage": "dd",
+      "client": "Ms. Grace", "role": "Project manager",
+      "title": "Gather consultant comments",
+      "text": "The M&E and C&S comments are in Gmail and the drawing register is in Google Drive. List what is still open.",
+      "best": ["bridge"], "ok": [],
+      "coins": 40, "tip": "t22",
+      "why": "Connectors let Claude read Gmail and Drive directly, so you skip the copy and paste."
+    },
+    {
+      "id": "j11", "stage": "dd",
+      "client": "Mr. Hafiz", "role": "Quantity surveyor",
+      "title": "Slab areas from Rhino",
+      "text": "Please list all slabs and their areas straight from the Rhino model, level by level.",
+      "best": ["bridge"], "ok": [["modelshop"]],
+      "coins": 40, "tip": "t24",
+      "why": "MCP can link Claude to Rhino, but only through a community-built Rhino MCP server, not an official connector.",
+      "notConfirmed": true
+    },
+    {
+      "id": "j12", "stage": "dd",
+      "client": "Ar. Farid", "role": "Project architect",
+      "title": "Write the finishes spec",
+      "text": "Write the finishes specification using our studio writing rules and the reference spec in our Drive folder.",
+      "best": ["workshop", "bridge"], "ok": [["workshop"], ["bridge"]],
+      "coins": 45, "tip": "t21",
+      "why": "The Skill brings your writing rules. The connector fetches the reference spec from Drive."
+    },
+
+    {
+      "id": "j13", "stage": "submission",
+      "client": "Mr. Tan", "role": "Homeowner",
+      "title": "Prepare a fee quotation",
+      "text": "Can you send me a fee quotation as a Word document for my bungalow renovation?",
+      "best": ["printroom"], "ok": [["printroom", "workshop"], ["printroom", "library"]],
+      "coins": 40, "tip": "t25",
+      "why": "File creation makes a real Word file you can download, edit and send. A quotation Skill helps if you do this often."
+    },
+    {
+      "id": "j14", "stage": "submission",
+      "client": "Mr. Hafiz", "role": "Quantity surveyor",
+      "title": "Area schedule with formulas",
+      "text": "I need an area schedule in Excel where GFA and plot ratio update when floor areas change.",
+      "best": ["printroom"], "ok": [],
+      "coins": 40, "tip": "t26",
+      "why": "Claude can build Excel files with working formulas, not just a pasted table."
+    },
+    {
+      "id": "j15", "stage": "submission",
+      "client": "Encik Rahman", "role": "Developer",
+      "title": "Board meeting deck",
+      "text": "Turn the design report into a 10-slide PowerPoint deck for the board meeting on Friday.",
+      "best": ["printroom"], "ok": [["gallery"]],
+      "coins": 40, "tip": "t27",
+      "why": "File creation makes a PowerPoint file. A Slides artifact also works and can be exported to PowerPoint."
+    },
+    {
+      "id": "j16", "stage": "submission",
+      "client": "Ms. Grace", "role": "Project manager",
+      "title": "Submission checklist",
+      "text": "Check our drawing list in Google Drive against the authority checklist PDF, and give me a missing items table in Excel.",
+      "best": ["bridge", "printroom"], "ok": [["bridge"]],
+      "coins": 45, "tip": "t23",
+      "why": "The connector reads the drawing list in Drive. The Print Room turns the gaps into an Excel file."
+    },
+
+    {
+      "id": "j17", "stage": "site",
+      "client": "Mr. Lee", "role": "Site supervisor",
+      "title": "Rename 300 site photos",
+      "text": "I have 300 site photos named IMG_0001 and so on. Rename them by date and block so I can find them.",
+      "best": ["modelshop"], "ok": [],
+      "coins": 45, "tip": "t28",
+      "why": "Claude Code works with files on your computer and runs commands, so it can rename them all in one go."
+    },
+    {
+      "id": "j18", "stage": "site",
+      "client": "Mr. Hafiz", "role": "Quantity surveyor",
+      "title": "Weekly area export",
+      "text": "Every week I copy layer areas out of Rhino by hand. Write me a script that exports them to CSV.",
+      "best": ["modelshop"], "ok": [["bridge"]],
+      "coins": 45, "tip": "t30",
+      "why": "Claude Code can write and test a script for your own setup. A Rhino MCP server is another route."
+    },
+    {
+      "id": "j19", "stage": "site",
+      "client": "Mr. Lee", "role": "Site supervisor",
+      "title": "Site inspection app",
+      "text": "Our clerk of works needs a checklist app on the phone for site inspections, with photos and notes.",
+      "best": ["modelshop"], "ok": [["gallery"]],
+      "coins": 50, "tip": "t29",
+      "why": "Claude Code can build a full small web app. An Artifact can work for a simple version."
+    },
+    {
+      "id": "j20", "stage": "site",
+      "client": "Ms. Grace", "role": "Project manager",
+      "title": "Weekly site report",
+      "text": "Every Friday, summarise the site progress emails in Gmail into a report in our standard format.",
+      "best": ["bridge", "workshop"], "ok": [["bridge", "printroom"], ["bridge"]],
+      "coins": 50, "tip": "t20",
+      "why": "The connector reads Gmail. The Skill keeps the report in the same format every week."
+    }
+  ],
+
+  "tips": [
+    { "id": "t01", "feature": "hq", "what": "Attach a PDF in chat and Claude reads it, up to 1000 pages.", "use": "Drop in a planning guideline and ask for setbacks, height and parking rules in a table." },
+    { "id": "t02", "feature": "hq", "what": "Claude can look at photos and drawings you upload and describe what it sees.", "use": "Snap a site photo and ask for a list of trees, level changes and neighbour edges to check." },
+    { "id": "t03", "feature": "hq", "what": "Claude does not paint photo renders, but it writes strong prompts for image tools.", "use": "Ask for 3 render prompts from your concept notes, then paste them into your image tool." },
+    { "id": "t04", "feature": "hq", "what": "You can put up to 20 files in one chat for side by side checks.", "use": "Upload two versions of the brief and ask Claude to list every change in a table." },
+
+    { "id": "t05", "feature": "library", "what": "A Project keeps its own chats, files and instructions in one place.", "use": "One Project per job, so the brief, minutes and survey stay together." },
+    { "id": "t06", "feature": "library", "what": "Project instructions apply to every chat in that Project.", "use": "Set 'metric units, cite the clause number, keep it short' once for the whole job." },
+    { "id": "t07", "feature": "library", "what": "On paid plans, big Projects switch to RAG mode for up to 10x more knowledge.", "use": "Load a full set of planning manuals and still ask quick clause questions." },
+    { "id": "t08", "feature": "library", "what": "On Team and Enterprise plans, Projects can be shared with view or edit rights.", "use": "Share the clinic Project so your junior can ask the same brief questions you do." },
+
+    { "id": "t09", "feature": "survey", "what": "Web search answers come with citations you can open and check.", "use": "Ask for the latest guidance on rainwater harvesting, then open each source." },
+    { "id": "t10", "feature": "survey", "what": "Research runs many searches in a row and decides what to look at next.", "use": "Ask for a precedent study of tropical schools, with sources, before your first sketch." },
+    { "id": "t11", "feature": "survey", "what": "Research can also look through connected Gmail, Calendar and Google Docs.", "use": "Ask what the client has said about budget across this month's emails and notes." },
+
+    { "id": "t12", "feature": "gallery", "what": "Artifacts open beside the chat as documents, diagrams, pages or small tools.", "use": "Ask for a one-page site analysis board with sun path and access arrows." },
+    { "id": "t13", "feature": "gallery", "what": "Artifacts start private to you, and you choose when to share them.", "use": "Share a clean concept comparison page with the client instead of a long email." },
+    { "id": "t14", "feature": "gallery", "what": "An artifact can be a small interactive tool, like a calculator.", "use": "Make a plot ratio and GFA calculator the team can reuse on every job." },
+    { "id": "t15", "feature": "gallery", "what": "AI-powered artifacts can call Claude inside the page, on each user's own plan.", "use": "Build a client brief form that turns answers into a draft room list." },
+
+    { "id": "t16", "feature": "archive", "what": "Memory saves topics as you chat, and you can say 'remember this'.", "use": "Tell Claude once that your studio writes in Malaysian English with metric units." },
+    { "id": "t17", "feature": "archive", "what": "You can view, edit or delete what Claude remembers in Settings.", "use": "Clear out an old client's details when the job closes." },
+    { "id": "t18", "feature": "archive", "what": "Each Project has its own memory, and incognito chats are not saved.", "use": "Use incognito to test a sensitive fee figure you do not want remembered." },
+
+    { "id": "t19", "feature": "workshop", "what": "A Skill is a folder of instructions and files Claude loads only when needed.", "use": "Write your door schedule format once as a Skill, and every schedule comes out the same." },
+    { "id": "t20", "feature": "workshop", "what": "Built-in Skills help Claude make Excel, Word, PowerPoint and PDF files.", "use": "They work in the background when you ask for a site report in Word." },
+    { "id": "t21", "feature": "workshop", "what": "Custom Skills are uploaded as a ZIP with a SKILL.md file inside.", "use": "Package your studio's spec writing rules and share them with the team." },
+
+    { "id": "t22", "feature": "bridge", "what": "Connectors let Claude read your apps and take actions in them.", "use": "Ask Claude to find consultant comments in Gmail and list them by drawing number." },
+    { "id": "t23", "feature": "bridge", "what": "Connectors use MCP, an open standard created by Anthropic.", "use": "The same idea links Claude to Drive, Calendar and many design tools." },
+    { "id": "t24", "feature": "bridge", "what": "Rhino can be linked through community-built MCP servers, not an official connector.", "use": "With one set up, ask Claude to list all slabs and their areas from the model.", "notConfirmed": true },
+
+    { "id": "t25", "feature": "printroom", "what": "Claude can create Word, Excel, PowerPoint and PDF files for download.", "use": "Get a fee quotation in Word with scope, stages and payment schedule." },
+    { "id": "t26", "feature": "printroom", "what": "Claude can build spreadsheets with working formulas.", "use": "Make an area schedule where GFA and plot ratio update when you change a floor." },
+    { "id": "t27", "feature": "printroom", "what": "Files Claude makes can be saved straight to Google Drive.", "use": "Save the board deck into the project folder in Drive for the team." },
+
+    { "id": "t28", "feature": "modelshop", "what": "Claude Code reads your files, edits them and runs commands for you.", "use": "Ask it to rename 300 site photos by date and block, then check the result." },
+    { "id": "t29", "feature": "modelshop", "what": "Claude Code runs in the terminal, VS Code, JetBrains, the desktop app and the web.", "use": "Start in the desktop app's Code tab if the terminal feels unfamiliar." },
+    { "id": "t30", "feature": "modelshop", "what": "Claude Code can build small web apps and scripts from a plain brief.", "use": "Brief it like a junior: 'a phone checklist for site inspections that works offline'." }
+  ],
+
+  "prompt": {
+    "template": "Architectural photograph of {Subject}, built in {Material}, {Light}, {Camera}, {Mood} mood, {Context}.",
+    "categories": [
+      { "id": "Subject", "colour": "#c48f72" },
+      { "id": "Material", "colour": "#a39886" },
+      { "id": "Light", "colour": "#d2b062" },
+      { "id": "Camera", "colour": "#7895aa" },
+      { "id": "Mood", "colour": "#a78aa3" },
+      { "id": "Context", "colour": "#86a07f" }
+    ],
+    "parts": {
+      "Subject": [
+        "a two-storey tropical terrace house",
+        "a timber pavilion in a park",
+        "a small community library",
+        "a hillside retreat",
+        "a restored shophouse",
+        "a riverside cafe",
+        "a courtyard school",
+        "a rooftop garden studio"
+      ],
+      "Material": [
+        "off-form concrete and teak screens",
+        "rammed earth walls",
+        "perforated brick screens",
+        "weathered steel and glass",
+        "a bamboo frame with a thatch roof",
+        "white render and terrazzo",
+        "recycled timber cladding",
+        "polished concrete and rattan"
+      ],
+      "Light": [
+        "soft morning light",
+        "golden hour side light",
+        "overcast diffused light",
+        "glow after rain",
+        "warm interior lamps at dusk",
+        "dappled light through trees",
+        "blue hour light",
+        "hard noon shadows"
+      ],
+      "Camera": [
+        "eye level, 35mm lens",
+        "low angle, 24mm lens",
+        "aerial 45 degree view",
+        "two-point perspective, verticals corrected",
+        "close-up material detail, 85mm lens",
+        "wide street view, 28mm lens",
+        "one-point interior perspective",
+        "top-down drone view"
+      ],
+      "Mood": [
+        "calm",
+        "lively",
+        "quiet and reflective",
+        "welcoming",
+        "moody monsoon",
+        "playful",
+        "serene",
+        "crafted and tactile"
+      ],
+      "Context": [
+        "in a dense old town street",
+        "beside a paddy field",
+        "in a rainforest clearing",
+        "on a coastal hill",
+        "in a new township",
+        "under a highway flyover",
+        "next to a wet market",
+        "in a campus garden"
+      ]
+    },
+    "tips": [
+      "Naming the lens and eye level fixes the viewpoint, so the image tool stops guessing.",
+      "Two materials are enough. More than three and the image turns into a sample board.",
+      "Light is the quickest way to change mood. Golden hour reads warm, overcast reads honest.",
+      "Context words place the building in a real setting, which makes the scale believable.",
+      "Put the subject first so the main idea is clear before the details.",
+      "Mood works best as one or two plain words, not a long list.",
+      "Say 'verticals corrected' for an architectural photo look with straight walls.",
+      "Claude does not make the image, but it can turn your design notes into prompts like this one.",
+      "Keep each prompt part short. Short parts are easier to swap and test.",
+      "Change one part at a time between runs, so you can see what made the difference."
+    ]
+  }
+}
