@@ -1,7 +1,7 @@
 // Studio Town service worker: lets the game run offline after the first visit.
 // When you change app.js, styles.css or index.html, raise the number in CACHE
 // so phones pick up the new files. content.json is always checked online first.
-const CACHE = 'studio-town-v5';
+const CACHE = 'studio-town-v9';
 const FILES = [
   './',
   './index.html',

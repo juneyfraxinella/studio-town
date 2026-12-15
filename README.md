@@ -24,9 +24,11 @@ Plain HTML, CSS and JavaScript. No login, no libraries, no build step. Progress 
 4. Pick 1 or 2 buildings and send the job.
    - **Spot on**: full coins, +3 reputation, job done.
    - **That works**: half coins, +1 reputation, job done.
-   - **Not quite**: no coins. The client comes back so you can try again.
+   - **Not quite**: no coins. You get a hint, not the answer. The client comes back for a second try, which pays half coins and +1 reputation.
 5. After each job you see a 2-line tip. Finishing a stage gives bonus coins and 2 bonus tips.
-6. Short of coins? Play **Prompt Crush**. Each match pays coins and fills one prompt part. Fill all 6 parts for a render card with the full prompt and a tip. Tap **Copy prompt** to paste it into your image tool.
+6. **Choose a stage**: tap the stage card at the top of the town to play any stage, in any order. Jumping ahead builds the buildings that stage needs, free. Each stage shows only its own clients. Jobs you already finished replay as practice, 10 coins and no reputation. Finishing a stage moves you to the next stage you have not finished.
+7. **Studio rank**: reputation moves your studio up from Home Studio to Award-winning Firm. Your rank and a progress bar sit at the top left. Tap it to see every rank. Each new rank unlocks a decoration in Build, such as a Pocket Park. Decorations cost coins and teach nothing, so they are optional.
+8. Short of coins? Play **Prompt Crush**. Each match pays coins and fills one prompt part. Fill all 6 parts for a render card with the full prompt and a tip. Tap **Copy prompt** to paste it into your image tool.
 
 The **Notebook** keeps your tips, render cards and the feature notes, with a link to each official Anthropic page.
 
@@ -59,7 +61,7 @@ Three steps: add the feature, add its tips, add at least one job.
 - `shape`: the drawing used for the building. Choose one of `office`, `gable`, `survey`, `vault`, `tower`, `sawtooth`, `bridge`, `print`, `shop`. The `colour` makes each one look different.
 - `notConfirmed`: leave as `""` if you checked every fact on the official page. If something could not be confirmed, write it here. The game shows it with a **Not confirmed** mark.
 
-**2. Unlock it in a stage.** Add the `id` to a stage's `unlocks` list, for example `"unlocks": ["modelshop", "cowork"]`. Or add a whole new stage at the end of `stages` (for example "Handover"). Players who already finished the game move straight into the new stage.
+**2. Unlock it in a stage.** Add the `id` to a stage's `unlocks` list, for example `"unlocks": ["modelshop", "cowork"]`. Or add a whole new stage at the end of `stages` (for example "Handover"). Players who already finished the game find it under **Choose a stage**.
 
 **3. Add tips** to the `tips` list:
 
@@ -88,6 +90,7 @@ Add `"notConfirmed": true` to a tip if you could not confirm it.
 - `best`: the right building or buildings (1 or 2). Order does not matter.
 - `ok`: other answers that still work, each one inside its own `[ ]`. Use `[]` if there are none.
 - `tip`: the tip shown after the job. If the player has seen it already, the game picks another tip for the same feature.
+- `hint` (optional): one extra line shown after a miss, for example `"hint": "Think about where the files already live."`. Never name the answer. Without it, the game still says how many picks were right and how many buildings the job needs.
 - Every building in `best` must be unlocked by that job's stage or earlier, or the job never appears.
 
 ### Prompt Crush
@@ -96,7 +99,12 @@ Under `prompt`:
 
 - `parts`: the words for each tile type (Subject, Material, Light, Camera, Mood, Context). Add or change lines freely.
 - `template`: how the parts join into one prompt. `{Subject}` and so on are replaced by the parts.
-- `tips`: one is shown on each render card.
+- `tips`: one is shown on each render card. A tip can quote the card's own words: `{ "part": "Light", "text": "\"{Light}\" sets the mood faster than any adjective." }`. `{Light}` is replaced with the light on that card. Add `"word": "verticals"` to show a tip only when that part contains the word. A tip with no `part` can appear on any card.
+
+### Ranks and decorations
+
+- `ranks`: each rank has a `name`, the `rep` (reputation) needed, a short `text` shown when you reach it, and optional `unlocks`, the `id` of a decoration.
+- `decorations`: each has an `id`, `name`, `cost`, `text` and `shape`. The shapes drawn by the game are `park`, `walkway`, `raingarden` and `plaza`. A new decoration needs one of these shapes, or a new drawing in app.js.
 
 ### Game numbers
 
@@ -127,6 +135,18 @@ Open it once while online. After that it works offline, for example on a flight.
 - **Changed only content.json?** Just upload it. The game checks for new content each time it opens online. In the game, Notebook, **Check for new content** reloads it.
 - **Changed app.js, styles.css or index.html?** Also open `sw.js` and raise the number in `const CACHE = 'studio-town-v1';` (to `v2`, `v3` and so on). Otherwise phones keep the old offline copy.
 - Progress is stored on each phone. Changing content keeps players' progress. If you rename a job `id` or tip `id`, that one item counts as new.
+
+## Playing on more than one device
+
+Progress does not sync by itself. Each device, and each browser on the same device, keeps its own save. To carry on somewhere else:
+
+1. On the device you played on, open **Notebook** and tap **Copy save code**, then **Copy code**.
+2. Send the code to yourself, for example by WhatsApp or email.
+3. On the other device, open **Notebook**, tap **Paste save code**, and paste the code into the box.
+4. Tap **Check code**. The game shows what the code holds and what this device has now.
+5. Tap **Replace my progress**.
+
+The code starts with `STUDIOTOWN1:` and ends with `:END`. It still works if the message has other words around it. Do this each time you switch devices, because the two saves do not merge.
 
 ## Test on your computer
 

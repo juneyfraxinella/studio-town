@@ -58,6 +58,21 @@
     }
   ],
 
+  "ranks": [
+    { "name": "Home Studio", "rep": 0, "text": "Just you, a laptop and a drawing board." },
+    { "name": "Small Practice", "rep": 10, "unlocks": "park", "text": "Clients are starting to recommend you." },
+    { "name": "Growing Studio", "rep": 22, "unlocks": "walkway", "text": "Your team is growing and so is your reputation." },
+    { "name": "Established Practice", "rep": 35, "unlocks": "raingarden", "text": "Your studio is a name people know in town." },
+    { "name": "Award-winning Firm", "rep": 50, "unlocks": "plaza", "text": "Your work wins awards and sets the standard." }
+  ],
+
+  "decorations": [
+    { "id": "park", "name": "Pocket Park", "cost": 40, "shape": "park", "text": "A small green space with a bench and shade trees." },
+    { "id": "walkway", "name": "Covered Walkway", "cost": 60, "shape": "walkway", "text": "A shaded link for rainy afternoons." },
+    { "id": "raingarden", "name": "Rain Garden", "cost": 80, "shape": "raingarden", "text": "A planted hollow that soaks up storm water." },
+    { "id": "plaza", "name": "Town Plaza", "cost": 120, "shape": "plaza", "text": "A paved square with a sculpture for the whole town." }
+  ],
+
   "features": [
     {
       "id": "hq",
@@ -70,6 +85,7 @@
       "facts": [
         "Up to 20 files per chat. PDFs up to 1000 pages.",
         "Claude can view and analyse images you upload.",
+        "Instructions for Claude, in Settings then Your Claude, apply to all your chats.",
         "Claude does not generate photos or illustrations like image tools do. It can draw diagrams and charts with SVG and HTML."
       ],
       "source": "https://support.claude.com/en/articles/8241126-uploading-files-to-claude",
@@ -273,9 +289,9 @@
       "client": "You", "role": "Studio principal",
       "title": "Stop repeating yourself",
       "text": "In every chat I retype: metric units, Malaysian English, short answers. Make Claude know this by default.",
-      "best": ["archive"], "ok": [["library"]],
+      "best": ["hq"], "ok": [["archive"], ["library"]],
       "coins": 30, "tip": "t16",
-      "why": "Memory carries your preferences across chats. Project instructions only cover one Project."
+      "why": "Write it once in Instructions for Claude (Settings, then Your Claude). It applies to every chat. Memory also helps, but it picks up topics on its own. Project instructions only cover one Project."
     },
     {
       "id": "j08", "stage": "concept",
@@ -514,16 +530,16 @@
       ]
     },
     "tips": [
-      "Naming the lens and eye level fixes the viewpoint, so the image tool stops guessing.",
-      "Two materials are enough. More than three and the image turns into a sample board.",
-      "Light is the quickest way to change mood. Golden hour reads warm, overcast reads honest.",
-      "Context words place the building in a real setting, which makes the scale believable.",
-      "Put the subject first so the main idea is clear before the details.",
-      "Mood works best as one or two plain words, not a long list.",
-      "Say 'verticals corrected' for an architectural photo look with straight walls.",
-      "Claude does not make the image, but it can turn your design notes into prompts like this one.",
-      "Keep each prompt part short. Short parts are easier to swap and test.",
-      "Change one part at a time between runs, so you can see what made the difference."
+      { "part": "Subject", "text": "The prompt opens with \"{Subject}\", so the main idea is clear before the details." },
+      { "part": "Material", "text": "\"{Material}\" names the materials plainly. Two materials are enough. More turns the image into a sample board." },
+      { "part": "Light", "text": "\"{Light}\" sets the mood faster than any adjective. Run it again with only the light changed to see." },
+      { "part": "Camera", "text": "\"{Camera}\" fixes the viewpoint, so the image tool stops guessing where to stand." },
+      { "part": "Camera", "word": "verticals", "text": "\"Verticals corrected\" gives the architectural photo look, with walls that stay straight." },
+      { "part": "Mood", "text": "\"{Mood}\" keeps the mood to plain words. One or two is enough, not a long list." },
+      { "part": "Context", "text": "\"{Context}\" places the building in a real setting, which makes the scale believable." },
+      { "text": "Claude does not make the image, but it can turn your design notes into prompts like this one." },
+      { "text": "Each part is short, so you can swap one and test again quickly." },
+      { "text": "Next run, change only one part, so you can see what made the difference." }
     ]
   }
 }
